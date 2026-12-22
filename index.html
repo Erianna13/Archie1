@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17111d" />
+  <title>The Uncharted Archive · JESS-33</title>
+  <meta name="description" content="Expedition Record No. 001 — an interactive archive of worlds, discoveries and one extraordinary traveler." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="stage is-closed" id="stage">
+    <h1 class="sr-only">The Uncharted Archive — JESS-33 Expedition Record No. 001</h1>
+    <p class="archive-label" aria-hidden="true">JESS-33 · Expedition Archive</p>
+
+    <div class="scene">
+      <div class="book-pose">
+        <div class="book-parallax" id="parallax">
+          <div class="book" id="book" aria-label="Interactive book. Use the arrow keys or the buttons below to turn pages.">
+            <div class="ground-shadow" aria-hidden="true"></div>
+            <div class="board" aria-hidden="true"></div>
+
+            <div class="block" id="block" aria-hidden="true">
+              <div class="base-page" id="basePage"></div>
+            </div>
+
+            <div class="turn-shadow right" id="shadowRight" aria-hidden="true"></div>
+            <div class="turn-shadow left" id="shadowLeft" aria-hidden="true"></div>
+
+            <div id="leaves" style="position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none"></div>
+
+            <div class="crew-layer" id="crewLayer">
+              <button type="button" class="crew-link" data-crew="navigator" aria-label="Open dossier: Navigator 001, Primary Explorer"></button>
+              <button type="button" class="crew-link" data-crew="archivist" aria-label="Open dossier: The Archivist, Co-Explorer / Chronicler"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="beam" aria-hidden="true"></div>
+
+      <article class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierName" aria-hidden="true">
+        <div class="dossier-float">
+          <div class="dossier-content" id="dossierContent">
+            <header class="dossier-head">
+              <div>
+                <p class="tag" id="dossierTag">JESS-33 · EXPEDITION ARCHIVE</p>
+                <h2 id="dossierName">Navigator 001</h2>
+              </div>
+              <button type="button" class="icon-button" id="dossierClose" aria-label="Close dossier">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </header>
+
+            <div class="dossier-body">
+              <figure class="portrait">
+                <div class="portrait-frame">
+                  <img id="dossierImg" src="img/navigator.webp" alt="" />
+                </div>
+                <figcaption>PORTRAIT PROJECTION</figcaption>
+              </figure>
+              <ul class="sections" id="dossierSections"></ul>
+            </div>
+
+            <footer class="dossier-foot">
+              <button type="button" class="text-button" id="dossierBack">RETURN TO CREW ROSTER</button>
+              <button type="button" class="text-button" id="dossierSwap">View The Archivist ›</button>
+            </footer>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="hint" id="hint" aria-hidden="true"></p>
+
+    <nav class="controls" aria-label="Book navigation">
+      <button type="button" class="open-button" id="openBtn">Open the archive</button>
+      <div class="nav-group" style="display:flex;align-items:center;gap:14px">
+        <button type="button" class="ctrl" id="prevBtn" aria-label="Previous page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <p class="spread-name" id="spreadName">The Cover</p>
+        <button type="button" class="ctrl" id="nextBtn" aria-label="Next page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </main>
+
+  <!-- ============ Text pages (edit freely) ============ -->
+
+  <template id="tpl-departure-left">
+    <div class="parchment-copy">
+      <p class="eyebrow">CHAPTER 02</p>
+      <h2>The Departure</h2>
+      <div class="ornament"><span>&#10022;</span></div>
+      <p class="lede">Every expedition begins with a single heading. These coordinates were logged at the moment of launch.</p>
+      <dl class="coords">
+        <dt>ORIGIN</dt><dd>YEEHANTROPOLIS</dd>
+        <dt>RENDEZVOUS</dt><dd>SADBURG</dd>
+        <dt>VECTOR</dt><dd>33° N · 001° E</dd>
+        <dt>STATUS</dt><dd>UNCHARTED</dd>
+      </dl>
+      <p class="page-foot">JESS-33 · EXPEDITION ARCHIVE</p>
+    </div>
+  </template>
+
+  <template id="tpl-departure-right">
+    <div class="parchment-copy">
+      <p class="eyebrow">LOG ENTRY 001</p>
+      <div class="ornament"><span>&#10022;</span></div>
+      <ul class="log">
+        <li><time>T-00:00</time><span>Hatch sealed. Music volume set to maximum.</span></li>
+        <li><time>T+00:04</time><span>Archivist reports the vessel is too loud.</span></li>
+        <li><time>T+00:05</time><span>Navigator confirms: this is correct.</span></li>
+        <li><time>T+00:12</time><span>Archivist has changed hairstyle. Unsupervised.</span></li>
+        <li><time>T+00:20</time><span>Course set beyond the edge of the known maps.</span></li>
+      </ul>
+      <span class="stamp">RECORD PENDING<small>JESS-33</small></span>
+    </div>
+  </template>
+
+  <template id="tpl-end-left">
+    <div class="parchment-copy" style="justify-content:center">
+      <p class="eyebrow">FURTHER PAGES SEALED</p>
+      <div class="ornament"><span>&#10022;</span></div>
+      <p class="lede">Uncharted Worlds, the Expedition Log, Unknown Coordinates and The Convergence are awaiting transcription.</p>
+      <div class="ornament"><span>&#10022;</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-end-right">
+    <div class="parchment-copy" style="justify-content:center">
+      <h2>To be continued</h2>
+      <div class="ornament"><span>&#10022;</span></div>
+      <p class="lede">Some journeys change you forever.</p>
+      <button type="button" class="ink-button" data-action="close-book">CLOSE THE ARCHIVE</button>
+      <span class="stamp">JESS-33<small>EXPEDITION ARCHIVE</small></span>
+    </div>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>
